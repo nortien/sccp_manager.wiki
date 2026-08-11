@@ -1,5 +1,7 @@
 # SCCP Manager — Wiki
 
+![Demo](images/Demo_1s5.gif)
+
 Private fork of [chan-sccp/sccp_manager](https://github.com/chan-sccp/sccp_manager) + [chan-sccp/chan-sccp](https://github.com/chan-sccp/chan-sccp), patched to work on **Asterisk 20 / FreePBX 16**. FreePBX 17 / Asterisk 21 support is planned but not yet done.
 
 ## Pages
