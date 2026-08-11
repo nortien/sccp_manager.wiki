@@ -2,8 +2,7 @@
 * [[Getting-started]]
 
 **Building & Installation:**
-* [[Installation]] — this fork, Asterisk 20 / FreePBX 16
-* [[Building and Installation Guide]] — general upstream guide
+* [[Building and Installation Guide]] — this fork's flags & fixes, plus general upstream steps
 * [[Compilation]]
 * [[Update Compiler - Devtools on CentOS]]
 * [[Patches]] — what's different in this fork, and why

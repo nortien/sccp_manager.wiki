@@ -4,7 +4,7 @@ Private fork of [chan-sccp/sccp_manager](https://github.com/chan-sccp/sccp_manag
 
 ## Pages
 
-- [[Installation]] — full step-by-step build & install walkthrough (both repos)
+- [[Building and Installation Guide]] — full step-by-step build & install walkthrough (both repos)
 - [[Usage]] — first-time GUI setup and getting a physical phone registered
 - [[Patches]] — exactly what we changed in chan-sccp and why
 - [[Troubleshooting]] — every issue we hit during setup and how we fixed it
