@@ -2,10 +2,10 @@
 * [[Getting-started]]
 
 **Building & Installation:**
-* [[Building and Installation Guide]] — this fork's flags & fixes, plus general upstream steps
+* [[Building and Installation Guide]]
 * [[Compilation]]
 * [[Update Compiler - Devtools on CentOS]]
-* [[Patches]] — what's different in this fork, and why
+* [[Patches]]
 * [[How to setup the chan_sccp Module]]
 
 **Reference:**
@@ -39,15 +39,15 @@
     * [VG224/VG248](vg224_vg248_chan-sccp-b)
 
 **Troubleshooting:**
-* [[Troubleshooting]] — this fork's build/install issues
+* [[Troubleshooting]]
 * [Software](Troubleshooting-Software)
 * [Hardware](Troubleshooting-Hardware)
 * [[Deprecated - Obsoleted Parameters]]
 
 **GUI Frontend:**
 * [FreePBX](FreePBX)
-* [[Usage]] — first-time setup with this fork
-* [[Using SCCP_Manager to Manage chan sccp]] — upstream's walkthrough
+* [[Usage]]
+* [[Using SCCP_Manager to Manage chan sccp]]
 
 **Roadmap:**
 * [[FreePBX-17-Notes]]
