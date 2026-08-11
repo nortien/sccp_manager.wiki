@@ -5,6 +5,7 @@ Private fork of [chan-sccp/sccp_manager](https://github.com/chan-sccp/sccp_manag
 ## Pages
 
 - [[Installation]] — full step-by-step build & install walkthrough (both repos)
+- [[Usage]] — first-time GUI setup and getting a physical phone registered
 - [[Patches]] — exactly what we changed in chan-sccp and why
 - [[Troubleshooting]] — every issue we hit during setup and how we fixed it
 - [[FreePBX-17-Notes]] — what's known about the FreePBX 17 / Asterisk 21 blocker, for when we tackle it
