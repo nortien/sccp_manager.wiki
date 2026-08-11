@@ -1,15 +1,15 @@
-[**Our Fork — start here:**](Home)
-* [[Home]]
-* [[Installation]]
-* [[Usage]]
-* [[Patches]]
-* [[Troubleshooting]]
-* [[FreePBX-17-Notes]]
-
-**General Reference:**
+[**Main Menu:**](Home)
 * [[Getting-started]]
-* [[Building and Installation Guide]]
+
+**Building & Installation:**
+* [[Installation]] — this fork, Asterisk 20 / FreePBX 16
+* [[Building and Installation Guide]] — general upstream guide
+* [[Compilation]]
+* [[Update Compiler - Devtools on CentOS]]
+* [[Patches]] — what's different in this fork, and why
 * [[How to setup the chan_sccp Module]]
+
+**Reference:**
 * [[Frequently Asked Questions]]
 * [[Features]]
 * [[Optional Features]]
@@ -23,7 +23,6 @@
 * [[Button Configuration]]
 * [[Softkeys]]
 * [[Configuration Hints and Tips]]
-* [[Deprecated - Obsoleted Parameters]]
 
 **Phone Provisioning:**
 * [[setup tftp service]]
@@ -40,13 +39,19 @@
     * [7970/7971](Sample-Configuration---Cisco-7970-7971)
     * [VG224/VG248](vg224_vg248_chan-sccp-b)
 
-**Troubleshooting (general):**
+**Troubleshooting:**
+* [[Troubleshooting]] — this fork's build/install issues
 * [Software](Troubleshooting-Software)
 * [Hardware](Troubleshooting-Hardware)
+* [[Deprecated - Obsoleted Parameters]]
 
 **GUI Frontend:**
 * [FreePBX](FreePBX)
-* [[Using SCCP_Manager to Manage chan sccp]]
+* [[Usage]] — first-time setup with this fork
+* [[Using SCCP_Manager to Manage chan sccp]] — upstream's walkthrough
+
+**Roadmap:**
+* [[FreePBX-17-Notes]]
 
 **Other:**
 * [[Snippets]]
