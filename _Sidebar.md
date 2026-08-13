@@ -6,6 +6,7 @@
 * [[Compilation]]
 * [[Update Compiler - Devtools on CentOS]]
 * [[Patches]]
+* [FreePBX 17 / Asterisk 23 Notes](FreePBX-17-Notes)
 * [[How to setup the chan_sccp Module]]
 
 **Reference:**
@@ -48,9 +49,6 @@
 * [FreePBX](FreePBX)
 * [[Usage]]
 * [[Using SCCP_Manager to Manage chan sccp]]
-
-**Roadmap:**
-* [[FreePBX-17-Notes]]
 
 **Other:**
 * [[Snippets]]
