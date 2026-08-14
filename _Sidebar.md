@@ -1,10 +1,9 @@
 [**Main Menu:**](Home)
 * [[Getting-started]]
-
 * Building & Installation:
     * [[Building and Installation Guide]]
     * [[Compilation]]
-    * [[Update Compiler - Devtools on CentOS]]
+    * [Update Compiler - Devtools on CentOS](Archive-Update-Compiler---Devtools-on-CentOS)
     * [[Patches]]
     * [FreePBX 17 / Asterisk 23 Notes](FreePBX-17-Notes)
     * [[How to setup the chan_sccp Module]]
@@ -16,7 +15,7 @@
 * Configuration:
     * [[sccp.conf options]]
     * [[setup sccp.conf]]
-    * [[Realtime Configuration]]
+    * [Realtime Configuration](Archive-Realtime-Configuration)
     * [[CLI Functions]]
     * [[Button Configuration]]
     * [[Softkeys]]
@@ -33,7 +32,7 @@
     * [[Supported Phones]]
     * Sample device configs
         * [7970/7971](Sample-Configuration---Cisco-7970-7971)
-        * [VG224/VG248](vg224_vg248_chan-sccp-b)
+        * [VG224/VG248](Archive-vg224_vg248_chan-sccp-b)
 * Troubleshooting:
     * [[Troubleshooting]]
     * [Software](Troubleshooting-Software)
