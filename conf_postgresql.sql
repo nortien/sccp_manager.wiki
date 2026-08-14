@@ -1,1 +1,0 @@
-[[include repo=code path=/trunk/conf/postgres.sql]]
