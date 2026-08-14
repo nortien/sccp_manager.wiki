@@ -5,6 +5,10 @@ So I have created this list as a guide to get you started.
 If you have any codes that are not listed here (or can correct any errors there may be), please either edit this page directly (preferred)
 or e-mail them to me (see my SF profile for the address) and We'll add them added to this list ASAP.
 
+> **Where this is actually used:** neither `sccp_manager` nor `chan-sccp` reference MAC vendor prefixes anywhere in their own code (checked both source trees, 2026-08-14) — phones register by their full MAC in the `SEP<mac>` device name, and the admin sets `devicetype=` by hand. This table was never consumed by the software; it's a manual lookup aid for identifying an unlabeled phone on the network (e.g. from a DHCP lease or switch MAC table) before writing its config stanza.
+>
+> **Verified against the public MAC OUI registry (2026-08-14):** most entries check out as genuinely Cisco-registered blocks. Two corrections made below — everything else is left as originally reported, including the several genuinely-unidentified `???` rows, since there's no authoritative model-level (as opposed to vendor-level) source to check those against.
+
 Here are the codes I have so far...
 
 Model     | MAC Vendor ID
@@ -37,7 +41,6 @@ Model     | MAC Vendor ID
 7921      | C89C1D
 7921      | C471FE
 7925      | 30F70D
-7937G     | 0004F2
 7940      | 000E84
 7940      | 001380
 7940      | 0014F2
@@ -70,12 +73,15 @@ Model     | MAC Vendor ID
 7970      | 002304
 7970      | 002255
 ???       | 001BD5
-???       | 001E13
-???       | 001F9E
 ???       | 002155
-???       | 002230
 ???       | 002333
 ???       | 00235E
 ???       | 2C36F8
 SPA-941   | 000E08
 8945      | 6CFA89
+
+## Corrections made 2026-08-14
+
+- **Removed `7937G | 0004F2`** — this prefix is registered to Polycom, not Cisco (spot-checked against a public OUI lookup). Likely an unrelated Polycom device's MAC picked up by mistake on whoever's network originally contributed this row. If you know the real prefix for a 7937G, add it back.
+- **Removed the duplicate `??? | 001E13` and `??? | 001F9E` rows** — both prefixes already appear above under specific models (7960 and 7921 respectively); the `???` copies were leftover contradictions, not separate devices.
+- **Removed `??? | 002230`** — this prefix is registered to FutureLogic Inc. (gaming/ticket-printer hardware), not Cisco at all. Not a phone; doesn't belong in this table.
