@@ -2,6 +2,12 @@
 
 Releases are published on GitHub: [chan-sccp](https://github.com/nortien/chan-sccp/releases) and [sccp_manager](https://github.com/nortien/sccp_manager/releases). The module release carries the driver binaries of the matching chan-sccp release in its tarball.
 
+## 2026-09-11: chan-sccp 4.4.1
+
+- Conferencing and video on by default in `configure`; a plain `./configure` matches the release binaries. `--disable-conference` and `--disable-video` opt out.
+- `--enable-advanced-functions` and `--enable-distributed-devicestate` dropped from the documented build: nothing usable, and a no-op on Asterisk 13 and later, respectively.
+- Releases are created by CI from a pushed tag; the sng12 binaries attach automatically.
+
 ## 2026-09-11: chan-sccp 4.4.0 and sccp_manager 17.1.0
 
 The first release of the fork line under its own version numbers.

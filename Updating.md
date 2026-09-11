@@ -43,8 +43,7 @@ From a source checkout:
 ```bash
 cd chan-sccp
 git pull origin stable
-./configure --enable-conference --enable-advanced-functions \
-  --enable-distributed-devicestate --enable-video
+./configure
 make -j"$(nproc)"
 sudo make install
 sudo fwconsole restart

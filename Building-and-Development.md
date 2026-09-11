@@ -18,12 +18,12 @@ For a self-built Asterisk, point `--with-asterisk` at its prefix; the headers mu
 ```bash
 git clone https://github.com/nortien/chan-sccp.git
 cd chan-sccp
-./configure --enable-conference --enable-video
+./configure
 make -j"$(nproc)"
 sudo make install
 ```
 
-`configure` is committed, so no autotools are needed for a stock build. It finds the Asterisk version on its own, in this order:
+No options are needed. `configure` is committed, so no autotools are needed for a stock build. It finds the Asterisk version on its own, in this order:
 
 1. `--with-asterisk-version=MAJOR.MINOR` if you pass it.
 2. `PACKAGE_VERSION` in `asterisk/autoconfig.h`, when it carries a number (Sangoma packages and Asterisk 18+ builds).
@@ -34,12 +34,12 @@ The output line to look for is `Found 'Asterisk Version 12300'` (here: 23.0). If
 
 #### What the configure options mean
 
-Most features are on by default and need no option: call park, pickup, directed transfer, feature buttons, dynamic speed dials with caller information, dialplan functions, AMI events and actions, realtime configuration, call recording (monitor). The options you may want:
+Everything the module can use is on by default and needs no option: call park, pickup, directed transfer, feature buttons, dynamic speed dials with caller information, dialplan functions, AMI events and actions, realtime configuration, call recording (monitor), phone-driven conferencing and video. Upstream had conferencing and video off by default because it still supported Asterisk 1.2; this tree compiles against 13 and later, all of which have the APIs they need, so since 4.4.1 they are on, and the release binaries are built with a plain `./configure`. The options you may want:
 
 | Option | What it switches on | Default |
 |---|---|---|
-| `--enable-conference` | Conferencing driven from the phone: the Conf softkey, the participant list, kick and mute. See [Conferencing](Conferencing). | off |
-| `--enable-video` | Video calls between phones that support video. Experimental; on a phone without a camera it only adds a warning in the log per call. See [Video](Video). | off |
+| `--disable-conference` | Build without conferencing driven from the phone: the Conf softkey, the participant list, kick and mute. See [Conferencing](Conferencing). | on |
+| `--disable-video` | Build without video calls between phones that support video. Video is experimental; on a phone without a camera it only adds one warning in the log per call. See [Video](Video). | on |
 | `--enable-advanced-functions` | Meant to add three extra softkeys: Callback, cBarge and a `trnsfvm` alias for Transfer to Voicemail. None of them is finished upstream: Callback only shows "Key is not active" on the phone, cBarge is unreachable code, and Transfer to Voicemail already exists in every build as `transvm`. On top of that the `#ifndef` guarding the three names in `sccp_config.c` reads inverted (noted there), so with the option on they cannot even be named in a softkey set. Net effect: nothing usable either way. Leave it off; the 4.4.0 binaries were built with it, which makes no difference in practice. | off |
 | `--enable-distributed-devicestate` | Shared device state between Asterisk servers through Asterisk's distributed device state API, which existed in Asterisk 1.8 to 12. No effect on 13 and later. | off |
 | `--disable-park`, `--disable-pickup`, `--disable-dirtrfr`, `--disable-devstate-feature`, `--disable-dynamic-speeddial`, `--disable-functions`, `--disable-manager`, `--disable-realtime`, `--disable-monitor` | Switch a default feature off, to shrink the build or to rule something out while debugging. | on |
@@ -106,7 +106,7 @@ Layout:
 
 ## Release procedure
 
-1. chan-sccp: bump `.version`, add the `debian/changelog` and `NEWS` entries, commit, tag `vX.Y.Z`, push. Publish a GitHub release for the tag; the workflow in `.github/workflows/build-release.yml` builds `chan_sccp-ast{18,20,21,22,23}-sng12.so` in Debian 12 containers with the Sangoma `asteriskNN-devel` packages and attaches them.
+1. chan-sccp: bump `.version`, add the `debian/changelog` and `NEWS` entries, regenerate `configure` (it embeds the version), commit, and create a signed annotated tag `vX.Y.Z` whose message is the release text. Push the tag: the workflow in `.github/workflows/build-release.yml` creates the GitHub release from the tag message and builds `chan_sccp-ast{18,20,21,22,23}-sng12.so` in Debian 12 containers with the Sangoma `asteriskNN-devel` packages, attaching them to the release.
 2. Build `chan_sccp-ast18-sng7.so` and `chan_sccp-ast20-sng7.so` on real sng7 machines and attach them by hand; there is no container image for sng7.
 3. sccp_manager: bump `module.xml` and `sccpManagerUpdater.json`, commit, tag `vX.Y.Z`, push, publish the release. Its workflow downloads every `chan_sccp-ast*-*.so` from the latest chan-sccp release into `drivers/` and attaches `sccp_manager.tar.gz`.
 4. Download the v-tag source archive, record its md5 in `sccpManagerUpdater.json` on `stable`. This is a separate commit by necessity: GitHub's archive embeds the commit hash, so the md5 exists only after the tag.
