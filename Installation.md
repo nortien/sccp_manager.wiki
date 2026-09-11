@@ -12,6 +12,10 @@ Three parts make a working system: the **driver** (`chan_sccp.so` inside Asteris
 | Not a Sangoma distribution, or an Asterisk without a shipped binary | **Not a Sangoma distribution** under *Other orders and other systems*, plus [Building and development](Building-and-Development). |
 | Already installed, new version out | [Updating](Updating), not this page. |
 
+## How to read the commands
+
+Commands in a `bash` block run in a shell on the PBX, over SSH, as root (or with `sudo`). Commands shown as `asterisk -rx "..."` run one Asterisk console command from that same shell; you can also type them inside the console after `asterisk -r`. GUI paths are written as Menu → Page → Tab.
+
 ## Before you start
 
 | | FreePBX 16 | FreePBX 17 |

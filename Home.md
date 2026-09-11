@@ -30,8 +30,11 @@ Works on FreePBX 16 (Asterisk 18 or 20, Sangoma sng7) and FreePBX 17 (Asterisk 1
 | see what this fork changed and why | [Changes vs upstream](Changes-vs-Upstream) |
 | build from source or work on the code | [Building and development](Building-and-Development) |
 | see what came out when | [Release notes](Release-Notes) |
+| understand a word on these pages (SCCP, BLF, softkey set, TFTP, sng12...) | [Glossary](Glossary) |
 
 ## Reading order for a new install
+
+If Cisco phones are new to you, skim the [Glossary](Glossary) first; every other page assumes its words.
 
 1. [How it works](How-It-Works): the parts, the ports, the files.
 2. [Installation](Installation): about twenty minutes on a fresh FreePBX.

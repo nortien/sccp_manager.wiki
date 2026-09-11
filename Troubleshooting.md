@@ -2,6 +2,8 @@
 
 Symptoms first, then how to dig deeper. Most problems are provisioning, not the driver: if `sccp show version` answers and a phone still does not register, start at [Phone provisioning](Phone-Provisioning).
 
+Commands in `bash` blocks run in a root shell on the PBX. Lines shown like `sccp show devices` are Asterisk console commands: type them after `asterisk -r`, or run one at a time with `asterisk -rx "sccp show devices"`. Words you do not know are in the [Glossary](Glossary).
+
 ## Driver
 
 **`sccp show version` says "No such command" although `module show like sccp` lists the module as Running.**

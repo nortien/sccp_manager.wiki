@@ -5,6 +5,7 @@
 1. [Installation](Installation)
 2. [Getting started](Getting-Started)
 3. [Phone provisioning](Phone-Provisioning)
+* [Glossary](Glossary)
 
 **Every day**
 * [GUI guide](GUI-Guide)

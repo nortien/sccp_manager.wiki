@@ -18,8 +18,7 @@ For a self-built Asterisk, point `--with-asterisk` at its prefix; the headers mu
 ```bash
 git clone https://github.com/nortien/chan-sccp.git
 cd chan-sccp
-./configure --enable-conference --enable-advanced-functions \
-  --enable-distributed-devicestate --enable-video
+./configure --enable-conference --enable-video
 make -j"$(nproc)"
 sudo make install
 ```
@@ -33,7 +32,28 @@ sudo make install
 
 The output line to look for is `Found 'Asterisk Version 12300'` (here: 23.0). If you see a different major than you expected, pass `--with-asterisk-version` explicitly.
 
-Other options: `--with-asterisk=PATH`, `--with-astmoddir=PATH`, `--enable-refcount-debug`, `--disable-debug`. `./configure --help` lists them all.
+#### What the configure options mean
+
+Most features are on by default and need no option: call park, pickup, directed transfer, feature buttons, dynamic speed dials with caller information, dialplan functions, AMI events and actions, realtime configuration, call recording (monitor). The options you may want:
+
+| Option | What it switches on | Default |
+|---|---|---|
+| `--enable-conference` | Conferencing driven from the phone: the Conf softkey, the participant list, kick and mute. See [Conferencing](Conferencing). | off |
+| `--enable-video` | Video calls between phones that support video. Experimental; on a phone without a camera it only adds a warning in the log per call. See [Video](Video). | off |
+| `--enable-advanced-functions` | Meant to add three extra softkeys: Callback, cBarge and a `trnsfvm` alias for Transfer to Voicemail. None of them is finished upstream: Callback only shows "Key is not active" on the phone, cBarge is unreachable code, and Transfer to Voicemail already exists in every build as `transvm`. On top of that the `#ifndef` guarding the three names in `sccp_config.c` reads inverted (noted there), so with the option on they cannot even be named in a softkey set. Net effect: nothing usable either way. Leave it off; the 4.4.0 binaries were built with it, which makes no difference in practice. | off |
+| `--enable-distributed-devicestate` | Shared device state between Asterisk servers through Asterisk's distributed device state API, which existed in Asterisk 1.8 to 12. No effect on 13 and later. | off |
+| `--disable-park`, `--disable-pickup`, `--disable-dirtrfr`, `--disable-devstate-feature`, `--disable-dynamic-speeddial`, `--disable-functions`, `--disable-manager`, `--disable-realtime`, `--disable-monitor` | Switch a default feature off, to shrink the build or to rule something out while debugging. | on |
+| `--enable-refcount-debug`, `--enable-lock-debug`, `--enable-experimental-mode`, `--enable-experimental-xml` | Developer instrumentation and unfinished code. Not for production. | off |
+| `--with-asterisk-version=MAJOR.MINOR` | Pin the Asterisk version when several sets of headers are installed. | detected |
+| `--with-asterisk=PATH` | An Asterisk installed outside the usual prefix (headers under `PATH/include`). | detected |
+| `--with-astmoddir=PATH` | Where `make install` puts `chan_sccp.so`. | from Asterisk |
+| `--with-hash-size=N` | Size of the reference-count hash table; raise to the next prime on installs with hundreds of phones (`sccp show refcount` reports the fill). | 563 |
+
+`./configure --help` prints the complete list.
+
+#### What make install does
+
+`make install` copies `chan_sccp.so` into Asterisk's module directory (`configure` prints it as *Module Directory*), installs the CLI and dialplan documentation, and, when `/etc/asterisk/sccp.conf` does not exist, installs the sample `conf/sccp.conf`. The sample has `hotline_enabled=yes` and three example phones: any phone on a private network could register and dial the hotline extension. Edit it, replace it with `conf/sccp.conf.minimal`, or install the SCCP Manager module, which rewrites the file from its database.
 
 After `make install`, exclude `chan_skinny.so` in `/etc/asterisk/modules.conf` and restart Asterisk. See [Installation](Installation) for the reasons.
 

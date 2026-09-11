@@ -8,7 +8,7 @@ From an installed module to the first call between two phones. Do the steps in o
 
 - *SCCP Server Name*: what the phones show on their display.
 - *Bind Address : [ Port ]*: `0.0.0.0` and `2000` unless the PBX has several interfaces.
-- *SCCP Networks*: deny `0.0.0.0/0.0.0.0`, allow your phone subnets, and list the same subnets under *Local Networks* so media is not treated as NAT traffic. *Device Connect Address* is the address written into the phone files; the PBX address on the phone VLAN.
+- *SCCP Networks*: these are the driver's allow and deny lists, checked when a phone tries to register. Put `0.0.0.0/0.0.0.0` under *Deny* (meaning: refuse everyone) and your phone subnets under *Allow* (meaning: except these). List the same subnets under *Local Networks*, which tells the driver which addresses are on your side of any NAT so audio is sent directly. *Device Connect Address* is the PBX address the phones will connect to; it goes into every phone's configuration file.
 - *SCCP Language*: system and default device language, network country (tones and rings).
 - *SCCP TFTP SERVER Path*: `/tftpboot`.
 - Leave *Hotline* off.
@@ -28,7 +28,7 @@ Submit, then Apply Config. `sccp show version` in the Asterisk console should st
 **Phones Manager → SCCP Phone → Add.** Enter the MAC address from the label on the back (12 hex digits, no separators), choose the model and, if present, the add-on. *Save + Continue* opens the device tabs:
 
 - *Device configuration*: label, default line, softkey set (the default one), time zone offset if the phone is not in the PBX's zone.
-- *Device Buttons*: put an extension on the first line button; add speed dials with a hint for BLF if you like.
+- *Device Buttons*: put an extension on the first line button. Speed dials can carry a *hint*, the extension whose state the button lamp shows (busy lamp field, BLF); leave it empty for a plain speed dial.
 - Submit, then Apply Config.
 
 The module writes `/tftpboot/SEP<MAC>.cnf.xml` and the driver learns the device.
