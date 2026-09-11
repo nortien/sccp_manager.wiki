@@ -5,7 +5,7 @@ Here you will find links to useful hints and tips for setting up the Cisco SCCP 
 * [[Enabling G722 Codec|g722-Codec]]
 * [[Adding the 7916 Sidecar|7916-Sidecar-configuration]]
 * [[Setting up the phone buttons|Button-Configuration]]
-* [[7910 Button setup|7910-Button-Mapping-(Hack)]]
+* [7910 Button setup](Archive-7910-Button-Mapping-%28Hack%29)
 * [[Taking a screenshot|Taking-a-screenshot]]
 * [[SCCP-Debugging]]
 * [[Setup phone authorization]]
