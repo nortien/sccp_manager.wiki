@@ -48,9 +48,10 @@ What it does, in order:
 1. Reads the Asterisk version and the distribution.
 2. Installs `drivers/chan_sccp-ast<major>-<distro>.so` from the module directory into the Asterisk module directory. If there is none for your combination, it downloads one from the [latest chan-sccp release](https://github.com/nortien/chan-sccp/releases/latest); if that fails too, it installs the build dependencies and compiles the driver from source.
 3. Appends `noload = chan_skinny.so` to `/etc/asterisk/modules.conf`. Asterisk's own Skinny driver holds the same TCP port, and chan-sccp refuses to initialise while it is loaded.
-4. Writes a two-line placeholder `/etc/asterisk/sccp.conf` if there is none yet: the driver does not load without the file, and the module has not written it at this point. The module replaces it in full at step 3.
-5. Runs `fwconsole restart`. A full restart is required; a module reload would crash Asterisk on a replaced `.so`.
-6. Checks that `sccp show version` answers.
+4. Switches on the TFTP server FreePBX ships when it is installed but off (`tftp.socket` on FreePBX 16, `tftpd-hpa` on FreePBX 17). The module installer checks that TFTP actually serves files and stops otherwise.
+5. Writes a two-line placeholder `/etc/asterisk/sccp.conf` if there is none yet: the driver does not load without the file, and the module has not written it at this point. The module replaces it in full at step 3.
+6. Runs `fwconsole restart`. A full restart is required; a module reload would crash Asterisk on a replaced `.so`.
+7. Checks that `sccp show version` answers.
 
 A successful run ends with the version line of the driver. Keep the output if anything goes wrong later.
 
@@ -65,9 +66,9 @@ fwconsole reload
 
 The installer creates the database tables, seeds the phone model table and the softkey sets, and checks that it can see the driver over AMI. The **SCCP Connectivity** menu appears; continue with [Getting started](Getting-Started).
 
-### 4. Enable TFTP
+### 4. Check TFTP
 
-FreePBX 17 already runs `tftpd-hpa` with `/tftpboot` as its root. FreePBX 16 ships the server switched off:
+FreePBX 17 runs `tftpd-hpa` out of the box; on FreePBX 16 the driver installer switched `tftp.socket` on in step 2. Check with `systemctl is-active tftp.socket` (16) or `systemctl is-active tftpd-hpa` (17). If you skipped the driver installer, enable it yourself:
 
 ```bash
 systemctl enable --now tftp.socket
