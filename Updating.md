@@ -64,7 +64,8 @@ The *SCCP info* tab under Server Config shows the same driver version as seen by
 
 | Module | Driver | Notes |
 |---|---|---|
-| 17.1.0 | 4.4.0 | current; `useRedialMenu` default and the provisioner switch need this pair |
+| 17.1.1 | 4.4.1 | current |
+| 17.1.0 | 4.4.0 | same features; 4.4.1 only changes the build defaults and the release automation |
 | 17.0.1 | 4.3.5 (fork build) | previous release line |
 
 Older module releases (15.x, 14.x) were made for other driver builds and are not supported with 4.4.0.

@@ -2,6 +2,12 @@
 
 Releases are published on GitHub: [chan-sccp](https://github.com/nortien/chan-sccp/releases) and [sccp_manager](https://github.com/nortien/sccp_manager/releases). The module release carries the driver binaries of the matching chan-sccp release in its tarball.
 
+## 2026-09-11: sccp_manager 17.1.1
+
+- Bundles chan-sccp 4.4.1.
+- The driver installer's fallback build from source uses a plain `./configure`.
+- Releases are created by CI from a pushed tag.
+
 ## 2026-09-11: chan-sccp 4.4.1
 
 - Conferencing and video on by default in `configure`; a plain `./configure` matches the release binaries. `--disable-conference` and `--disable-video` opt out.

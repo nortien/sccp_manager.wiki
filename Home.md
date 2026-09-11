@@ -8,8 +8,8 @@ Cisco desk phones on FreePBX, speaking their native protocol, with no CallManage
 
 | Part | What it does | Release |
 |---|---|---|
-| **chan-sccp** | Asterisk channel driver for SCCP ("Skinny"), the protocol Cisco 79xx/89xx/69xx phones speak to a CallManager. It makes them speak to Asterisk instead. | 4.4.0 · [repo](https://github.com/nortien/chan-sccp) |
-| **SCCP Manager** | FreePBX module. Phones, lines, buttons, softkeys, models and the phone configuration files, all from the FreePBX GUI. Its release tarball carries the driver binaries. | 17.1.0 · [repo](https://github.com/nortien/sccp_manager) |
+| **chan-sccp** | Asterisk channel driver for SCCP ("Skinny"), the protocol Cisco 79xx/89xx/69xx phones speak to a CallManager. It makes them speak to Asterisk instead. | 4.4.1 · [repo](https://github.com/nortien/chan-sccp) |
+| **SCCP Manager** | FreePBX module. Phones, lines, buttons, softkeys, models and the phone configuration files, all from the FreePBX GUI. Its release tarball carries the driver binaries. | 17.1.1 · [repo](https://github.com/nortien/sccp_manager) |
 
 Works on FreePBX 16 (Asterisk 18 or 20, Sangoma sng7) and FreePBX 17 (Asterisk 18 to 23, Sangoma sng12). [How it works](How-It-Works) explains the moving parts in five minutes.
 
