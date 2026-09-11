@@ -6,7 +6,7 @@ Releases are published on GitHub: [chan-sccp](https://github.com/nortien/chan-sc
 
 - Conferencing and video on by default in `configure`; a plain `./configure` matches the release binaries. `--disable-conference` and `--disable-video` opt out.
 - `--enable-advanced-functions` and `--enable-distributed-devicestate` dropped from the documented build: nothing usable, and a no-op on Asterisk 13 and later, respectively.
-- Releases are created by CI from a pushed tag; the sng12 binaries attach automatically.
+- Releases are made by CI from a pushed signed tag: release text from the tag message, all seven binaries built and attached, sng7 included.
 
 ## 2026-09-11: chan-sccp 4.4.0 and sccp_manager 17.1.0
 

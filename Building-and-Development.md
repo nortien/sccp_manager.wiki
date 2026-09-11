@@ -106,10 +106,13 @@ Layout:
 
 ## Release procedure
 
-1. chan-sccp: bump `.version`, add the `debian/changelog` and `NEWS` entries, regenerate `configure` (it embeds the version), commit, and create a signed annotated tag `vX.Y.Z` whose message is the release text. Push the tag: the workflow in `.github/workflows/build-release.yml` creates the GitHub release from the tag message and builds `chan_sccp-ast{18,20,21,22,23}-sng12.so` in Debian 12 containers with the Sangoma `asteriskNN-devel` packages, attaching them to the release.
-2. Build `chan_sccp-ast18-sng7.so` and `chan_sccp-ast20-sng7.so` on real sng7 machines and attach them by hand; there is no container image for sng7.
-3. sccp_manager: bump `module.xml` and `sccpManagerUpdater.json`, commit, tag `vX.Y.Z`, push, publish the release. Its workflow downloads every `chan_sccp-ast*-*.so` from the latest chan-sccp release into `drivers/` and attaches `sccp_manager.tar.gz`.
-4. Download the v-tag source archive, record its md5 in `sccpManagerUpdater.json` on `stable`. This is a separate commit by necessity: GitHub's archive embeds the commit hash, so the md5 exists only after the tag.
+Everything after the tag push is automatic.
+
+1. chan-sccp: bump `.version`, add the `debian/changelog` and `NEWS` entries, regenerate `configure` (it embeds the version; plain `autoconf` on a machine with autotools, then `bash -n configure`), commit, and create a signed annotated tag `vX.Y.Z` whose message is the release text. Push the tag. The workflow in `.github/workflows/build-release.yml` creates the GitHub release from the tag message, then builds and attaches all seven binaries: `chan_sccp-ast{18,20,21,22,23}-sng12.so` in Debian 12 containers with Sangoma's `asteriskNN-devel` packages, and `chan_sccp-ast{18,20}-sng7.so` in CentOS 7 containers pointed at Sangoma's mirrors.
+2. sccp_manager, once the driver release shows all seven assets: bump `module.xml` and `sccpManagerUpdater.json` (version, changelog, archive URL), commit, create the signed annotated tag with the release text, push it. Its workflow creates the release, downloads every `chan_sccp-ast*-*.so` from the latest chan-sccp release into `drivers/` and attaches `sccp_manager.tar.gz`.
+3. Download the v-tag source archive of sccp_manager, record its md5 in `sccpManagerUpdater.json` on `stable`, push. This is a separate commit by necessity: GitHub's archive embeds the commit hash, so the md5 exists only after the tag.
+
+To rebuild an existing release's assets, run the workflow by hand (Actions → Run workflow) with the tag name; uploads replace the old files.
 
 ## Sanitizer builds
 
