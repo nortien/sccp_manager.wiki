@@ -29,3 +29,6 @@ What running Cisco phones on SCCP gives you that SIP firmware does not, and what
 | SIP Cisco phones | The module also provisions Cisco phones running SIP firmware, registered through PJSIP. |
 
 Everything in the GUI is generated into `sccp.conf` and the phone files; there is nothing the module does that you could not do in the files by hand. See the [Configuration reference](Configuration-Reference).
+
+---
+**Next:** the [GUI guide](GUI-Guide) shows where each feature is switched on; the [Configuration reference](Configuration-Reference) has the options behind it.

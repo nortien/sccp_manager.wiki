@@ -36,3 +36,6 @@ Version numbering switched to track the target FreePBX major. FreePBX 17 and PHP
 - sccp_manager 15.0.1: first fork release, Asterisk 20 on FreePBX 16.
 - chan-sccp 4.4 (work branch, 2026-08): Asterisk 20 support through a new adapter directory and `--with-asterisk-version`; superseded by 4.4.0.
 - Upstream history: chan-sccp `NEWS` in the source tree, sccp_manager `module.xml` changelog.
+
+---
+**See also:** [Updating](Updating) to move to the current release, [Changes vs upstream](Changes-vs-Upstream) for the full story behind 4.4.0 and 17.1.0.

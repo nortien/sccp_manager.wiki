@@ -94,3 +94,6 @@ sccp set debug off
 Debug output goes to the console and to `/var/log/asterisk/full`. Keep debugging switched on only while reproducing the problem; it is verbose. Categories are listed under `debug` in the [sccp.conf options](sccp.conf-options). Phone-side logs can be collected over SSH when SSH is enabled on the phone, see [Use SSH to collect phone logs](Use-SSH-to-connect-to-phone-and-collect-debug-logging).
 
 For a bug report, gather the driver version, Asterisk and FreePBX versions, the phone model and load, the device's `sccp show device` output, and the lines from `full` around the event.
+
+---
+**See also:** the [FAQ](FAQ) for short answers, [How it works](How-It-Works) for what talks to what, [Phone provisioning](Phone-Provisioning) for everything between DHCP and registration.

@@ -1,26 +1,28 @@
 **[Home](Home)**
+[How it works](How-It-Works)
 
-**Start here**
-* [Installation](Installation)
-* [Getting started](Getting-Started)
-* [Phone provisioning](Phone-Provisioning)
+**Start here, in order**
+1. [Installation](Installation)
+2. [Getting started](Getting-Started)
+3. [Phone provisioning](Phone-Provisioning)
+
+**Every day**
 * [GUI guide](GUI-Guide)
-
-**Using it**
-* [Configuration reference](Configuration-Reference)
 * [Features](Features)
+* [Configuration reference](Configuration-Reference)
 * [Supported phones](Supported-Phones)
 * [Updating](Updating)
+
+**When something is wrong**
 * [Troubleshooting](Troubleshooting)
-* [Security notes](Security-Notes)
 * [FAQ](FAQ)
+* [Security notes](Security-Notes)
 
 **Driver reference**
 * [sccp.conf options](sccp.conf-options)
 * [Button configuration](Button-Configuration)
 * [Softkeys](Softkeys)
-* [Dialplan](Dialplan)
-* [Dialplan functions](Dialplan-Functions)
+* [Dialplan](Dialplan) · [functions](Dialplan-Functions)
 * [CLI functions](CLI-Functions)
 * [Device state](DeviceState)
 * [Phone configuration files](Cisco-phone-configuration-files-SEPXXXXXXXXX.cnf.xml)

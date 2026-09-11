@@ -1,6 +1,6 @@
 # Archive
 
-Pages kept from earlier states of this fork and from the upstream wiki. They are not maintained and may describe procedures the current pages replace; start from [Home](Home).
+Old pages, kept so that nothing is lost: how the fork was built before the 2026 releases, the upstream project's install and troubleshooting pages for other distributions and Asterisk versions, and notes on hardware nobody has tested for years. They are not maintained and some of them contradict the current pages. If you are setting up a system today, start from [Home](Home) and use these only when a current page points you here.
 
 - [7910 Button Mapping (Hack)](Archive-7910-Button-Mapping-%28Hack%29)
 - [Becoming one of the Developers](Archive-Becoming-one-of-the-Developers)

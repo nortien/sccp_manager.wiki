@@ -56,3 +56,6 @@ No. Asterisk keeps the old file mapped and crashes on the next unload. Always `f
 
 **Where do I report a bug?**
 On GitHub, in [sccp_manager](https://github.com/nortien/sccp_manager/issues) for the GUI and provisioning, in [chan-sccp](https://github.com/nortien/chan-sccp/issues) for calls, registration and phone behaviour. Include the versions, the phone model and firmware, and the lines from `/var/log/asterisk/full` around the event. `sccp show version`, `sccp show devices` and `sccp show device <SEP...>` output helps.
+
+---
+**Not answered here?** Try [Troubleshooting](Troubleshooting) by symptom, or open an issue with the details listed above.

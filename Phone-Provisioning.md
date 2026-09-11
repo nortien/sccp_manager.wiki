@@ -78,3 +78,6 @@ Point the phone at a TFTP root that holds the SCCP load and an `XMLDefault.cnf.x
 - `asterisk -rx "sccp show device SEP<MAC>"` shows what the driver thinks the phone has: buttons, lines, load, capabilities.
 - On the phone: Settings → Status → Status Messages for TFTP and registration errors, Settings → Status → Network for the addresses it got.
 - `tcpdump -ni <iface> port 69 or port 2000` on the PBX shows whether the phone even reaches it.
+
+---
+**See also:** [Troubleshooting](Troubleshooting) for the symptoms, [Supported phones](Supported-Phones) for the models, and the element-by-element [phone configuration file reference](Cisco-phone-configuration-files-SEPXXXXXXXXX.cnf.xml).

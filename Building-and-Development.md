@@ -94,3 +94,6 @@ Layout:
 ## Sanitizer builds
 
 The 2026 reviews ran the driver under AddressSanitizer and ThreadSanitizer. Both need an Asterisk built from source with `--enable-dev-mode` and `CFLAGS=-fsanitize=address` or `-fsanitize=thread`, and the driver configured with the same flags against that Asterisk's headers; the packaged Asterisk cannot be used. `tests/fuzz` has the client that drove the Skinny port during those runs. Sanitizer builds are a development tool and are not part of the release process.
+
+---
+**See also:** [Installation](Installation) for the normal, binary path; [Changes vs upstream](Changes-vs-Upstream) for what the fork changed in the tree you are about to build.

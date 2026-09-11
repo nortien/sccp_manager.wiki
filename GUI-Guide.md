@@ -54,3 +54,6 @@ Each row offers *Reset* (the phone reboots and fetches its files again), *Restar
 | Phone configuration | `<TFTP root>/SEP<MAC>.cnf.xml` |
 | Firmware, locales, ringtones | `<TFTP root>` and the subfolders the provisioner creates |
 | Module database | tables `sccpdevice`, `sccpline`, `sccpbuttonconfig`, `sccpsettings`, `sccpdevmodel` in the FreePBX database |
+
+---
+**See also:** what the generated options mean, in the [Configuration reference](Configuration-Reference); how to get a first phone up, in [Getting started](Getting-Started).

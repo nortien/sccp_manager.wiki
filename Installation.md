@@ -2,6 +2,16 @@
 
 Three parts make a working system: the **driver** (`chan_sccp.so` inside Asterisk), the **module** (SCCP Manager inside FreePBX) and a **TFTP server** for the phones. The release tarball of the module carries the driver binaries, so a PBX without internet access installs everything from one file.
 
+## Which path is yours?
+
+| Situation | Path |
+|---|---|
+| Fresh Sangoma FreePBX 16 or 17, may have no internet access | **Standard install** below: tarball, one driver command, Install. |
+| Sangoma FreePBX with internet access, you like one command | **One command** below: `install-sccp-stack.sh`. |
+| You only want the driver, no GUI | **Driver only** under *Other orders and other systems*. |
+| Not a Sangoma distribution, or an Asterisk without a shipped binary | **Not a Sangoma distribution** under *Other orders and other systems*, plus [Building and development](Building-and-Development). |
+| Already installed, new version out | [Updating](Updating), not this page. |
+
 ## Before you start
 
 | | FreePBX 16 | FreePBX 17 |
@@ -123,3 +133,6 @@ The first prints the driver version, the second the documentation of an AMI acti
 ## Uninstall
 
 Module Admin → SCCP Manager → Uninstall removes the module, its tables and the realtime mappings it added. The driver stays installed; remove `/usr/lib/asterisk/modules/chan_sccp.so` (or `/usr/lib64/...` on sng7) and the `noload` line by hand if you no longer want it, then restart Asterisk. Phone files in the TFTP root are left in place.
+
+---
+**Next:** [Getting started](Getting-Started) takes you from an installed module to the first call. If the driver step failed, [Troubleshooting](Troubleshooting) starts with exactly that.

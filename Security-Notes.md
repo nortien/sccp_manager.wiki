@@ -38,3 +38,6 @@ The module talks to the driver through FreePBX's own manager account (`AMPMGRUSE
 ## Reporting a problem
 
 Open an issue on [nortien/sccp_manager](https://github.com/nortien/sccp_manager/issues) or [nortien/chan-sccp](https://github.com/nortien/chan-sccp/issues) with the driver version, Asterisk and FreePBX versions, the phone model and firmware, and the relevant lines of `/var/log/asterisk/full`. For something you believe is exploitable, say so in the title and leave the details out of the public text; a maintainer will follow up.
+
+---
+**See also:** [Installation](Installation) for the sudoers detail, the [GUI guide](GUI-Guide) for where the allow lists and vendor switches live.

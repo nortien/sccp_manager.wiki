@@ -55,3 +55,6 @@ Dial one phone from the other. Then check what matters to you: voicemail (the me
 - Note the versions from Server Config → *SCCP info* for later support questions.
 
 If a step fails, the [Troubleshooting](Troubleshooting) page is organised by symptom.
+
+---
+**Next:** a phone that does not come up is almost always [Phone provisioning](Phone-Provisioning). Once phones ring, the [GUI guide](GUI-Guide) explains every tab you skipped, and [Features](Features) shows what else the phones can do.

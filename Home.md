@@ -1,41 +1,46 @@
 # SCCP Manager and chan-sccp
 
-Run Cisco SCCP desk phones on FreePBX, without a CallManager.
+Cisco desk phones on FreePBX, speaking their native protocol, with no CallManager anywhere.
 
 ![Demo](images/Demo_1s5.gif)
 
-Two parts: **chan-sccp**, the Asterisk channel driver for the Skinny protocol, and **SCCP Manager**, the FreePBX module that manages phones, lines, buttons and provisioning files from the GUI. This fork keeps both current for FreePBX 16 and 17 and applied two full code reviews in 2026.
+## What this is
 
-| Component | Release | Repository |
+| Part | What it does | Release |
 |---|---|---|
-| chan-sccp (driver) | 4.4.0 | [nortien/chan-sccp](https://github.com/nortien/chan-sccp) |
-| SCCP Manager (module) | 17.1.0 | [nortien/sccp_manager](https://github.com/nortien/sccp_manager) |
+| **chan-sccp** | Asterisk channel driver for SCCP ("Skinny"), the protocol Cisco 79xx/89xx/69xx phones speak to a CallManager. It makes them speak to Asterisk instead. | 4.4.0 · [repo](https://github.com/nortien/chan-sccp) |
+| **SCCP Manager** | FreePBX module. Phones, lines, buttons, softkeys, models and the phone configuration files, all from the FreePBX GUI. Its release tarball carries the driver binaries. | 17.1.0 · [repo](https://github.com/nortien/sccp_manager) |
 
-Supported: FreePBX 16 with Asterisk 18 or 20 on Sangoma sng7; FreePBX 17 with Asterisk 18, 20, 21, 22 or 23 on Sangoma sng12. Precompiled driver binaries ship with every module release.
+Works on FreePBX 16 (Asterisk 18 or 20, Sangoma sng7) and FreePBX 17 (Asterisk 18 to 23, Sangoma sng12). [How it works](How-It-Works) explains the moving parts in five minutes.
 
-## Start here
+## Where do I go?
 
-1. [Installation](Installation) — upload the module, run the driver installer once, install, enable TFTP.
-2. [Getting started](Getting-Started) — server settings, models and firmware, extensions, phones, first call.
-3. [Phone provisioning](Phone-Provisioning) — DHCP option 150, TFTP, firmware loads, the files the module writes.
-4. [GUI guide](GUI-Guide) — every page and tab of the module.
+| I want to... | Read |
+|---|---|
+| install it for the first time | [Installation](Installation) |
+| get my first phone ringing | [Getting started](Getting-Started) |
+| understand DHCP, TFTP, firmware and the `SEP<MAC>.cnf.xml` files | [Phone provisioning](Phone-Provisioning) |
+| know what a page, tab or setting in the GUI does | [GUI guide](GUI-Guide) |
+| set up BLF, shared lines, speed dials, softkeys, pickup, conferencing | [Features](Features), then the [Configuration reference](Configuration-Reference) |
+| check whether my phone model is supported | [Supported phones](Supported-Phones) |
+| update the module or the driver | [Updating](Updating) |
+| fix a phone that will not register, no audio, a dead button | [Troubleshooting](Troubleshooting) |
+| get a quick answer | [FAQ](FAQ) |
+| lock it down before production | [Security notes](Security-Notes) |
+| see what this fork changed and why | [Changes vs upstream](Changes-vs-Upstream) |
+| build from source or work on the code | [Building and development](Building-and-Development) |
+| see what came out when | [Release notes](Release-Notes) |
 
-## Reference
+## Reading order for a new install
 
-- [Configuration reference](Configuration-Reference) — `sccp.conf`, buttons, softkeys, dialplan, CLI, phone files.
-- [Features](Features) — what SCCP phones can do here, with links to the detail pages.
-- [Supported phones](Supported-Phones)
-- [Updating](Updating) — module and driver, separately.
-- [Troubleshooting](Troubleshooting) — by symptom.
-- [Security notes](Security-Notes) — who can reach what, and the settings that matter.
-- [FAQ](FAQ)
+1. [How it works](How-It-Works): the parts, the ports, the files.
+2. [Installation](Installation): about twenty minutes on a fresh FreePBX.
+3. [Getting started](Getting-Started): server settings, one extension, one phone, first call.
+4. [Phone provisioning](Phone-Provisioning): when a phone does not come up, the answer is usually here.
+5. [Security notes](Security-Notes) before you let real users at it.
 
-## The project
+## How the wiki is organised
 
-- [Changes vs upstream](Changes-vs-Upstream) — what differs from chan-sccp 4.3.5 and sccp_manager 14.5, and why.
-- [Building and development](Building-and-Development) — build from source, regenerate configure, module layout, release procedure.
-- [Release notes](Release-Notes)
+The sidebar groups pages by situation: *Start here* in reading order, *Every day* for running the system, *When something is wrong*, the *Driver reference* (option-by-option pages inherited from the upstream project, still accurate for this driver), and *The project* for changes, building and releases. Pages whose names start with `Archive-` describe earlier states of the fork or procedures the current pages replace; they are listed on the [Archive](Archive) page and are not maintained.
 
-Pages whose names start with `Archive-` describe older states of the project or upstream procedures the pages above replace. They are kept for reference and not maintained.
-
-Credits: the driver and the module are the work of the [chan-sccp](https://github.com/chan-sccp) project and its contributors; this fork adds the FreePBX 16/17 work and the reviews. Both are GPL.
+Credits: the driver and the module are the work of the [chan-sccp](https://github.com/chan-sccp) project and its contributors. This fork adds the FreePBX 16/17 work and the 2026 reviews. Both are GPL.

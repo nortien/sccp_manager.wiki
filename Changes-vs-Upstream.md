@@ -74,3 +74,6 @@ Dead, disabled and unfinished code is annotated in place with a comment beginnin
 ## Upstream issues
 
 Of the 87 issues open upstream in September 2026, the ones reproducible on the fork were fixed (double voicemail count, session memory leak, group pickup, transfer consistency, direct RTP with and without hold, speed-dial caller name after transfer, the "Fields are Empty" error when adding an extension). Reports that need phone models not on hand (7940/7960 resume crash, 7942 idle, 7960 with devstate button, 7962 with 7914 hint updates) were reviewed by reading the protocol-version branches but could not be reproduced; they stay open in the fork's issue tracker and are welcome from anyone with the hardware.
+
+---
+**See also:** [Release notes](Release-Notes) for the timeline, [Building and development](Building-and-Development) for the code layout the changes live in.

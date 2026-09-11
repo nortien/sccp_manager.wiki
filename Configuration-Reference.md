@@ -40,3 +40,6 @@ The module generates `sccp.conf`; these pages explain what the generated options
 - [SCCP debugging](SCCP-Debugging) and [collecting phone logs over SSH](Use-SSH-to-connect-to-phone-and-collect-debug-logging)
 
 A minimal hand-written `sccp.conf` for a driver-only install is in the source tree as `conf/sccp.conf.minimal`; `conf/sccp.conf.annotated` carries a comment for every option.
+
+---
+**Back to:** the [GUI guide](GUI-Guide) for where each option sits in the module, or [Features](Features) for what to configure in the first place.

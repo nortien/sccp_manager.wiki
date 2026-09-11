@@ -26,3 +26,6 @@ The driver knows the models below and provisions them through `SEP<MAC>.cnf.xml`
 Phones must run SCCP firmware, not SIP. The module's model table (System Parameters → SCCP Model information) carries a known-good load name per model, and *Update Files from Provisioner* downloads it. The [Phone provisioning](Phone-Provisioning) page explains loads, the `XMLDefault.cnf.xml` file and how to convert a SIP phone.
 
 Cisco's newer 7800 and 8800 series phones do not speak SCCP to third-party servers and are outside this project.
+
+---
+**Next:** [Phone provisioning](Phone-Provisioning) for firmware and files; [Troubleshooting](Troubleshooting) if a listed model misbehaves.
