@@ -1,3 +1,5 @@
+> **Archived page.** It describes an earlier state of this fork or an upstream procedure that the current documentation replaces; start from [Home](Home). Kept for reference, not maintained.
+
 The 7910 family in chan_sccp_b can't currently handle re-mapping any of the buttons, here's a way to get _some_ different functionalities from them.
 
 In sccp_device.c you can find

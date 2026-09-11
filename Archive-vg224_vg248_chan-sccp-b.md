@@ -1,3 +1,5 @@
+> **Archived page.** It describes an earlier state of this fork or an upstream procedure that the current documentation replaces; start from [Home](Home). Kept for reference, not maintained.
+
 Cisco Analog Gateways Devices and Chan-sccp-b
 =============================================
 

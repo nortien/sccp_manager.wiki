@@ -1,3 +1,5 @@
+> **Archived page.** It describes an earlier state of this fork or an upstream procedure that the current documentation replaces; start from [Home](Home). Kept for reference, not maintained.
+
 Introduction
 ------------
 Cisco IP telephones have many practical features.  One such feature is the ability to create a custom phone book which can be accessed either via a *DIRECTORY* button, or depending on which model you have, via the *Setup Menu*.  

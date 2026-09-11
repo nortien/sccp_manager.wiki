@@ -29,8 +29,8 @@ Using SRST requires that asterisk + chan-sccp is installed on that particular ro
 
 Provisioning IP and TFTP
 --------
-The phone can use Domain Name Server (DNS) or Dynamic Host Configuration Protocol [DHCP](setup-dhcp-service) and 
-Trivial File Transfer Protocol [TFTP](setup-tftp-service) to determine initially the IP address of the prioritized
+The phone can use Domain Name Server (DNS) or Dynamic Host Configuration Protocol [DHCP](Phone-Provisioning) and 
+Trivial File Transfer Protocol [TFTP](Phone-Provisioning) to determine initially the IP address of the prioritized
 list of CallManager nodes to which the phone can register. Although each of these services can ease implementation,
 they are not all required.
 

@@ -1,3 +1,5 @@
+> **Archived page.** It describes an earlier state of this fork or an upstream procedure that the current documentation replaces; start from [Home](Home). Kept for reference, not maintained.
+
 Saving the configuration in some kind of online storage like postgresql, mysql or ldap instead of a file, that is what asterisk calls a realtime configuration. Because the settings can be recalled in realtime. If you have compiled you asterisk server with support for postgresql, mysql or sqlite(3), then you can store the line and device configuration in one of these databases. Underneath you will find setup examples for all of these databases.
 
 There are several advantages to using a realtime setup, namely:

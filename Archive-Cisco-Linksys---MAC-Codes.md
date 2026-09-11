@@ -1,3 +1,5 @@
+> **Archived page.** It describes an earlier state of this fork or an upstream procedure that the current documentation replaces; start from [Home](Home). Kept for reference, not maintained.
+
 As we all know, Cisco use a different MAC vendor ID code for each handset model and can use different ID's
 for the same model and different models can have the same ID! This is a pain when trying to do auto-provision (amongst other things).
 So I have created this list as a guide to get you started. 

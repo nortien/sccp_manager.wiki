@@ -14,7 +14,7 @@ Quick Access Buttons
 
 * [[Creating a custom phone book]]
   * [[Generate-the-corporate-directory-from-SCCP-config]]
-  * [[Getting phone book from mysql database]]
+  * [[Archive-Getting-phone-book-from-mysql-database]]
   * [[Active-Phonebook-Status-Feedback]]
 
 **HELP (?)**

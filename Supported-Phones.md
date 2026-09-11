@@ -1,69 +1,28 @@
-Here is a list of some of the supported phones, as seen in the [chan-sccp source code](https://github.com/chan-sccp/chan-sccp/blob/6ccfa00c7fd682b287c937b32e66680d2d9475df/src/sccp_enum.in#L806):
+# Supported phones
 
-| Phone model                   |
-|-------------------------------|
-| Cisco/Selsius 30SP plus       |
-| Cisco/Selsius 12SP plus       |
-| Cisco/Selsius 12SP            |
-| Cisco/Selsius 12              |
-| Cisco/Selsius 30 VIP          |
-| Cisco 7902                    |
-| Cisco 7905                    |
-| Cisco 7906                    |
-| Cisco 7910                    |
-| Cisco 7911                    |
-| Cisco 7912                    |
-| Cisco 7920                    |
-| Cisco 7921                    |
-| Cisco 7925                    |
-| Cisco 7926                    |
-| Cisco 7931                    |
-| Cisco 7935                    |
-| Cisco 7936 Conference         |
-| Cisco 7937 Conference         |
-| Cisco 7940                    |
-| Cisco 7941                    |
-| Cisco 7941 GE                 |
-| Cisco 7942                    |
-| Cisco 7945                    |
-| Cisco 7960                    |
-| Cisco 7961                    |
-| Cisco 7961 GE                 |
-| Cisco 7962                    |
-| Cisco 7965                    |
-| Cisco 7970                    |
-| Cisco 7971                    |
-| Cisco 7975                    |
-| Cisco 7985                    |
-| Cisco 6901                    |
-| Cisco 6911                    |
-| Cisco 6921                    |
-| Cisco 6941                    |
-| Cisco 6945                    |
-| Cisco 6961                    |
-| Cisco 8941                    |
-| Cisco 8945                    |
-| Cisco 8961                    |
-| Cisco SPA 302D                |
-| Cisco SPA 303G                |
-| Cisco SPA 501G                |
-| Cisco SPA 502G                |
-| Cisco SPA 504G                |
-| Cisco SPA 508G                |
-| Cisco SPA 509G                |
-| Cisco SPA 512G                |
-| Cisco SPA 514G                |
-| Cisco SPA 521S                |
-| Cisco SPA 524SG               |
-| Cisco SPA 525G                |
-| Cisco SPA 525G2               |
-| Cisco 7914 AddOn              |
-| Cisco 7915 AddOn (12 Buttons) |
-| Cisco 7915 AddOn (24 Buttons) |
-| Cisco 7916 AddOn (12 Buttons) |
-| Cisco 7916 AddOn (24 Buttons) |
-| Cisco SPA500DS (32 Buttons)   |
-| Cisco SPA500DS (32 Buttons)   |
-| Cisco SPA932DS (32 Buttons)   |
-| Cisco ATA 186                 |
-| Cisco ATA 188                 |
+The driver knows the models below and provisions them through `SEP<MAC>.cnf.xml`. Support means the driver has the model's button layout and protocol quirks; it does not mean every model was tried against this fork. The 2026 reviews and the on-phone tests used the 7975; other models were checked by reading the protocol-version branches, and reports from real hardware are welcome as issues.
+
+## Desk phones
+
+| Series | Models |
+|---|---|
+| 7900 legacy | 7902, 7905, 7906, 7910, 7911, 7912 |
+| 7900 classic | 7940, 7941, 7941 GE, 7942, 7945, 7960, 7961, 7961 GE, 7962, 7965, 7970, 7971, 7975, 7985 |
+| 7900 other | 7931, 7935 and 7936 and 7937 conference stations |
+| 6900 | 6901, 6911, 6921, 6941, 6945, 6961 |
+| 8900 | 8941, 8945, 8961 |
+| Wireless | 7920, 7921, 7925, 7926; see [Wireless phones](Wireless-IP-Phones-7921-7925-7926) |
+| Small business (SPA, SCCP firmware) | SPA 302D, 303G, 501G, 502G, 504G, 508G, 509G, 512G, 514G, 521S, 524SG, 525G, 525G2 |
+| Software | Cisco IP Communicator |
+| Analog adapters | ATA 186, ATA 188 |
+| Historic | Selsius 12, 12SP, 12SP+, 30SP+, 30 VIP |
+
+## Expansion modules
+
+7914, 7915 (12 and 24 buttons), 7916 (12 and 24 buttons), SPA500DS and SPA932DS (32 buttons). Enable the add-on on the phone's device page; see [7916 sidecar configuration](7916-Sidecar-configuration).
+
+## Firmware
+
+Phones must run SCCP firmware, not SIP. The module's model table (System Parameters → SCCP Model information) carries a known-good load name per model, and *Update Files from Provisioner* downloads it. The [Phone provisioning](Phone-Provisioning) page explains loads, the `XMLDefault.cnf.xml` file and how to convert a SIP phone.
+
+Cisco's newer 7800 and 8800 series phones do not speak SCCP to third-party servers and are outside this project.

@@ -74,5 +74,5 @@ For more advanced users, you could also update your current company directory sc
 
 Also check this out:
  * [[Generate-the-corporate-directory-from-SCCP-config]]
- * [[Getting phone book from mysql database]]
+ * [[Archive-Getting-phone-book-from-mysql-database]]
  * [[Active-Phonebook-Status-Feedback]]

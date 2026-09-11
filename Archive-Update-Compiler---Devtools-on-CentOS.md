@@ -1,3 +1,5 @@
+> **Archived page.** It describes an earlier state of this fork or an upstream procedure that the current documentation replaces; start from [Home](Home). Kept for reference, not maintained.
+
 These notes will help update the 'stable' compilers on Red Hat and other derived operating systems like CentOS, Scientific Linux etc. (hereafter referred to as CentOS). For CentOS5 this is necessary, for 6+ it may be beneficial (see note below).
 
 Switching to gcc-4.4

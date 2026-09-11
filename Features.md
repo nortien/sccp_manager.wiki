@@ -1,36 +1,31 @@
-What can chan-sccp-b do, what other skinny channel drivers cannot, for example:
+# Features
 
-Feature                              | Description
------------------------------------- | -----------------
-[[Shared Lines]]                     | Chan-sccp supports Shared Line or better Shared Extension Appearance (SEA)
-[[Dynamic Speeddials]]               | Hinted Dynamic Speeddials which also displays Remote Call Information
-[Custom SoftkeySets](Softkeys)       | You are free to arrange the displayed softkeys per devicestate using a [SoftkeySet](Softkeys)
-[[Dialplan Functions]]               | We supply an extensive set of [[Dialplan Functions]] which allow you to retrieve device, line and channel information and control SCCP Devices from the dialplan.
-[Device State](DeviceState)          | Custom and [DeviceState] is supported
-[[Realtime Configuration]]           | Use realtime / database to provide device / line and button configuration
-[Feature Button](Button-Configuration) | You can add multiple Feature Buttons via the device [[Button Configuration]]
-[Enbloc Dialing](Digit-timeout---Enbloc-Dialing) | We support standard enbloc dialing to speed up number resolving on (java) devices, which is the default dialing mode on these phones.
-[Simulated Enbloc Dialing](Digit-timeout---Enbloc-Dialing) | We support so called simulated enbloc dialing to speed up number resolving on (pre java) devices
-[Hotline Functionality](Hotline)     | Provision a device without an entry in the sccp.conf / realtime db
-[Private line automatic ringdown](AdHoc---Plar) | Adhoc dialing an extension by going offhook
-[[SubscriptionId]]                   | Overwrite/Extend the caller id / name on a Sharedline member basis
-[[Module Reload]]                    | Will only restart the devices that have major changes (requiring a restart)
-[BLF](Busy-Lamp-Field)               | Busy Lamp Field support advanced presence information via Hints
-[[DirectRTP]]                        | Both Direct and Indirect RTP/Media are supported
-[[DTMF]]                             | Inband DTMF, Out-of-Band (RFC2833), and Cisco Skinny mode are supported
-[IPv4 and IPv6](IPv6-Configuration)  | We support both IPv4 and IPv6
-[[NAT]]                              | Nat is supported out of the box without the need for ICE or STUN
-[CallGroup / PickupGroup](Pickup---and---Gpickup) | Pickup and Pickup Group are supported (including Named Callgroup's and Named PickupGroup's)
-[[Transfer]]                         | Both Directed Transfer and blind Transfer are supported via SoftKeys
-[[Call Quality Statistics]]          | After each call the audio quality statistics are gathered and processed
-[[CLI Functions]]                    | Extensive list of CLI Functions to manage the module/devices/lines/channels
-[[AMI Functions]]                    | Extensive list of AMI Functions to control the module/devices/lines/channels
-[[Visual-Parking-Lot]]               | Feature button with attached Visual Representation for all the parked calls
-[[Active-Phonebook-Status-Feedback]] | Get active feedback from the phonebook about remote extensions
+What running Cisco phones on SCCP gives you that SIP firmware does not, and what the driver supports. Each link goes to the detailed reference page.
 
-Which Feature was introduced in what version
-------------------
-New Since:
-* [[New in V3]]
-* [[New in V4.1]]
-* [[New in V4.2]]
+| Feature | Notes |
+|---|---|
+| [Shared lines](Shared-Lines) | One extension on several phones with shared line appearance: every phone sees the line state, can pick up a held call, and joins with Barge. |
+| [Busy lamp field](Busy-Lamp-Field) | Speed dials with hints show the state of the watched extension; with [dynamic speed dials](Dynamic-Speeddials) also who is talking to whom. |
+| [Softkey sets](Softkeys) | Per-state softkey layouts, assigned per device from the GUI (System Parameters → SCCP Device Keyset). |
+| [Feature buttons](Button-Configuration) | DND, call forward, privacy, park, monitor and custom device states as buttons with a state light. |
+| [Transfer](Transfer) | Blind and attended transfer from the softkeys; transfer on hangup optional. |
+| [Pickup and group pickup](Pickup-and-Gpickup) | Directed pickup, named call and pickup groups. |
+| [Conferencing](Conferencing) | Phone-driven conferences with participant list, from the Conf softkey. |
+| [Call parking](Visual-Parking-Lot) | Park and a visual parking lot button. |
+| [Hotline and PLAR](Hotline) | Auto-dial on off-hook; also used for bringing up unconfigured phones. |
+| [Enbloc dialing](Digit-timeout---Enbloc-Dialing) | Dial plan templates so the phone knows when a number is complete; simulated enbloc for older phones. |
+| [Redial menu](Redial-Menu) | The Redial key opens the phone's placed-calls list (default since 4.4.0). |
+| [Direct RTP](DirectRTP) | Media straight between phones when both sides allow it; excludes call recording. |
+| [Early RTP](Early-RTP---Inband-Ringing---Progress) | In-band ringing and progress tones. |
+| [NAT](NAT) | Phones behind NAT without STUN or ICE. |
+| [Ringers and auto-answer](Ringer-RingType-Alert_Info-Auto_Answer) | Ring type per call from the dialplan, auto-answer with `aa1w`/`aa2w`. |
+| [Call quality statistics](Call-Quality-Statistics) | Jitter, loss and MOS reported after each call. |
+| [G.722](G722-Codec) | Wideband audio on phones that support it. |
+| [Multiple languages and code pages](MultiLanguage---Codepage) | Locales and non-Latin caller names on the display. |
+| [Dialplan functions](Dialplan-Functions) | Read and set device, line and channel properties from the dialplan. |
+| [CLI](CLI-Functions) and AMI | Show, reset, restart and debug from the console or over the manager interface. |
+| [Multicast paging](Multicast-Paging), [push XML](Push-CiscoIPPhoneExecute-Commands-to-Phone) | Paging and phone screen control through Cisco's XML services. |
+| [Video](Video) | Experimental, between phones with a shared codec. |
+| SIP Cisco phones | The module also provisions Cisco phones running SIP firmware, registered through PJSIP. |
+
+Everything in the GUI is generated into `sccp.conf` and the phone files; there is nothing the module does that you could not do in the files by hand. See the [Configuration reference](Configuration-Reference).

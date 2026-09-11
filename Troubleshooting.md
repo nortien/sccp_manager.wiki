@@ -1,114 +1,96 @@
 # Troubleshooting
 
-Every issue we actually hit while getting this working, in the order we hit them.
+Symptoms first, then how to dig deeper. Most problems are provisioning, not the driver: if `sccp show version` answers and a phone still does not register, start at [Phone provisioning](Phone-Provisioning).
 
-## `configure` reports the wrong Asterisk version / "Asterisk Version: 11700 / TRUNK"
+## Driver
 
-See [[Patches]] — this means you're building unpatched upstream chan-sccp, or you forgot `--with-asterisk-version=20.0`. Always pass that flag explicitly.
-
-## `aclocal`/`autoconf` fails: `error: possibly undefined macro: AM_ICONV`
-
-Missing `gettext-devel`. Install it, then re-run `./tools/bootstrap.sh`:
-
-```bash
-yum install -y gettext-devel
-rm -rf autom4te.cache
-./tools/bootstrap.sh
-```
-
-Verify the fix worked: `grep -n "AM_ICONV" configure` should return **nothing** (it should have been fully expanded into real shell code, not left as a bare, unresolved macro call).
-
-## `config.status: error: cannot find input file: .../ast120/Makefile.in`
-
-`Makefile.in` files for each `pbx_impl/astXXX/` directory are checked into git ahead of time — `automake` does **not** generate them fresh at bootstrap time for our new `ast120` directory, because the directory name (`ast${ASTERISK_VER_GROUP}`) is a shell variable only resolved at `./configure` runtime, not at `aclocal`/`automake` time. Fix: hand-create it as a copy of `ast119`'s:
-
-```bash
-cd src/pbx_impl/ast120
-sed 's/119/120/g' ../ast119/Makefile.in > Makefile.in
-```
-
-## `chan-sccp not found. Install it before continuing !` in the sccp_manager installer
-
-Misleading message. `sccp_manager`'s installer determines whether chan-sccp is "found" by querying it over **AMI** (the `SCCPConfigMetaData` manager action), not by checking whether the module is loaded. If chan-sccp's own `load_module()` bailed out partway through, the module will show as `Running` in `module show like sccp`, but will have **zero** CLI commands or AMI actions registered.
-
-Root cause, confirmed via `/var/log/asterisk/full`:
-
-```
-ERROR[...] ast120.c: Chan_skinny is loaded. Please check modules.conf and remove chan_skinny before loading chan_sccp.
-```
-
-chan-sccp refuses full initialization if `chan_skinny.so` is loaded at all — even if its `module show` status is `Not Running` (both drivers want port 2000). Fix:
+**`sccp show version` says "No such command" although `module show like sccp` lists the module as Running.**
+`chan_skinny.so` is loaded. Both drivers want TCP port 2000, and chan-sccp stops its initialisation when it finds Skinny present. `/var/log/asterisk/full` says so: `Chan_skinny is loaded. Please check modules.conf`. Fix:
 
 ```bash
 echo "noload = chan_skinny.so" >> /etc/asterisk/modules.conf
 fwconsole restart
 ```
 
-Then verify:
-```bash
-asterisk -rx "sccp show version"      # should print a real version string, not "No such command"
-asterisk -rx "manager show command SCCPConfigMetaData"   # should show real docs, not blank
+FreePBX's *Asterisk Modules* page cannot do this for you (a long-standing FreePBX bug), and `modules_custom.conf` is not included by `modules.conf` on the Sangoma builds. Editing `modules.conf` directly survives reloads and restarts.
+
+**Asterisk crashes right after a driver install, log shows `chan_sccp.so (deleted)`.**
+The `.so` was replaced on disk while the old one was loaded, and then unloaded. Always `fwconsole restart` after installing a driver; never `module unload`/`load` a replaced file.
+
+**`./configure` reports a different Asterisk version than installed.**
+Several sets of headers are present. Pass `--with-asterisk-version=MAJOR.0` or `--with-asterisk=PREFIX`. The line to check is `Found 'Asterisk Version 1MMmm'`.
+
+**The driver loads, then unloads on the first phone.**
+Usually a `sccp.conf` the driver cannot parse: look for `Unknown param` or `missing one of the required options` in the log. With the module, resave the device; by hand, compare with `conf/sccp.conf.minimal`.
+
+## Module
+
+**Install says "chan-sccp driver is not installed" although the driver is loaded.**
+The module asks the driver over AMI (`SCCPConfigMetaData`). Check that `manager show command SCCPConfigMetaData` prints documentation (if not, see the chan_skinny item above), that Asterisk is running, and that FreePBX's manager credentials work (`fwconsole setting AMPMGRUSER`). The message also appears when the driver was installed but Asterisk was not restarted.
+
+**Buttons, plus and minus rows, checkboxes or the provisioner download do nothing, with no error.**
+The `/admin/assets/sccp_manager` symlink is missing, so the module's JavaScript never loads. `fwconsole reload` recreates it; `fwconsole ma install` alone does not always.
+
+**"Unsigned module" warning.**
+Expected for a module Sangoma did not sign. Harmless. The [FAQ](FAQ) has a recipe to sign it locally.
+
+**Settings saved in the GUI do not appear in `sccp.conf`.**
+Press Apply Config after Submit. If they still do not appear, check that the web user can write `/etc/asterisk/sccp.conf` (`fwconsole chown` fixes ownership). Since 17.1.0 every setting the GUI shows reaches the file; earlier versions silently dropped `regcontext`, `pickupgroup` and the directed pickup options.
+
+**"Fields are Empty" when adding an extension.**
+Fixed in 17.0.1 and later. Upgrade the module.
+
+**The SCCP info tab is empty.**
+The module cannot talk to the driver over AMI. Same checks as the install message above.
+
+## Phones
+
+**The phone shows "Registration Rejected" or "Error DBConfig".**
+Its `SEP<MAC>.cnf.xml` does not exist on the TFTP server, or the MAC in the module differs from the one on the label. The MAC must be 12 uppercase hex digits without separators. Check with `tftp <pbx> -c get SEP<MAC>.cnf.xml` from another machine.
+
+**The phone stays at "Configuring IP" or "TFTP timeout".**
+No option 150 from DHCP, or the TFTP server is off (FreePBX 16 ships it disabled), or the firewall drops UDP 69. Settings → Status → Network on the phone shows the TFTP address it is using.
+
+**The phone reboots in a loop, or says "Upgrading" and comes back with the old firmware.**
+The load named in the model table is not in the TFTP root, or the phone cannot jump to it from its current firmware. Put the files in place or install an intermediate release; see [Phone provisioning](Phone-Provisioning).
+
+**The phone registers, then drops every minute.**
+Keepalive answers are not reaching it: NAT without the NAT setting, or an allow list that lets the registration through and blocks the address the phone actually uses. `sccp show device SEP<MAC>` shows the address the driver sees. See also [Keepalive and failover architecture](Keepalive-and-Failover-Architecture).
+
+**The phone is not in `sccp show devices` and the log says "Rejecting device: ... not allowed".**
+The phone's address is outside the allow list, or Hotline is off and the device is not configured. Add the device or the network.
+
+**Only the first line rings; buttons are missing or shifted.**
+The model or the add-on on the device page does not match the phone; older phones have fewer buttons than the layout assigns. Check the device type in `sccp show device`, then fix the model in Phones Manager. 4.4.0 fixed several of these on the 7940/7960 and the small models.
+
+## Audio
+
+**One-way or no audio.**
+RTP is not reaching one side. With phones behind NAT: NAT = on for the device and an external address on Site Default Settings. Across subnets without NAT: add the subnet to *Local Networks*. On the PBX firewall allow UDP 10000 to 20000 (the Asterisk RTP range) from the phone network. Direct RTP sends media phone to phone; turn it off for a test.
+
+**Poor audio, choppy, robotic.**
+Codec mismatch or transcoding (`sccp show channels` shows the codec in use), QoS not honoured on the switch, or a phone on a port without enough PoE budget. Set the ToS/CoS values under Advanced SCCP Settings and let G.711 lead the codec list.
+
+**DTMF not recognised by IVRs or voicemail.**
+Force the DTMF mode on the device (Device SCCP Advanced → DTMF): RFC 2833 for most trunks, in-band for analog gateways. The default is auto.
+
+**Recording does not work with Direct RTP.**
+By design: direct media never passes through Asterisk. The GUI says so next to the option since 17.1.0.
+
+## Digging deeper
+
+```
+asterisk -rvvv
+sccp show version
+sccp show devices
+sccp show device SEP<MAC>
+sccp show lines
+sccp show channels
+sccp set debug device SEP<MAC>
+sccp set debug core,device,line,action
+sccp set debug off
 ```
 
-### Why not use FreePBX's "Asterisk Modules" GUI page to exclude chan_skinny?
+Debug output goes to the console and to `/var/log/asterisk/full`. Keep debugging switched on only while reproducing the problem; it is verbose. Categories are listed under `debug` in the [sccp.conf options](sccp.conf-options). Phone-side logs can be collected over SSH when SSH is enabled on the phone, see [Use SSH to collect phone logs](Use-SSH-to-connect-to-phone-and-collect-debug-logging).
 
-It's broken for this exact use case. This is a known, longstanding upstream FreePBX bug ([chan-sccp/chan-sccp#490](https://github.com/chan-sccp/chan-sccp/issues/490)) — adding a module to "Excluded Modules" throws `Call to a member function noload() on null`. Also, `/etc/asterisk/modules_custom.conf` (the usual FreePBX "safe custom override" convention used for other `*_custom.conf` files) is **not** `#include`d by `modules.conf` on this build — check with `grep -i include /etc/asterisk/modules.conf` before relying on it. Editing `modules.conf` directly (despite its "auto-generated, do not edit" header) is the practical, commonly-used workaround and survives ordinary `fwconsole restart` / `fwconsole reload`.
-
-## Asterisk segfaults after `make install`
-
-```
-segfault at 4 ... in chan_sccp.so (deleted)
-```
-
-`make install` replaces `chan_sccp.so` on disk while Asterisk still has the **old** file's pages mapped in memory (hence `(deleted)` in the crash log). If you then run `module unload chan_sccp.so`, it dereferences stale/freed memory and crashes. `safe_asterisk` will auto-restart it, which can mask the crash if you're not watching closely.
-
-**Fix: never hot-swap.** After any `make install`, always do a full:
-
-```bash
-fwconsole restart
-```
-
-## FreePBX shows "Unsigned Module(s)" for sccp_manager
-
-Expected for any module not signed by Sangoma's official key. To remove the warning by self-signing locally (this does **not** require Sangoma's master key):
-
-```bash
-cd /usr/src
-git clone https://github.com/FreePBX/devtools.git
-cd devtools
-
-# Generate a key IN THE RIGHT KEYRING — must be under the AMPASTERISKWEBUSER's
-# home directory (usually /home/asterisk/.gnupg), NOT /root/.gnupg. FreePBX's
-# signature checker always runs gpg using that user's homedir.
-sudo -u asterisk gpg --homedir /home/asterisk/.gnupg --batch --gen-key <<'EOF'
-%no-protection
-Key-Type: RSA
-Key-Length: 2048
-Name-Real: <your name> SCCP Manager
-Name-Email: <you>@localhost
-Expire-Date: 0
-%commit
-EOF
-
-# Note the key ID from the output, then:
-GNUPGHOME=/home/asterisk/.gnupg php sign.php /var/www/html/admin/modules/sccp_manager --local <KEYID>
-fwconsole reload
-```
-
-### If you instead get a red "Security Warning: tampered" / "sccp_manager.sig missing"
-
-This happens if the newly-generated GPG key has **owner-trust = ultimate** (GPG's default for a key you just generated yourself). FreePBX's local-signature verification code path (`processLocalSig()` in `GPG.class.php`) behaves differently depending on trust level, and with an "ultimate" trust key it fails to find the expected local signature file correctly. Fix: lower the key's owner-trust to "unknown" (not "don't trust" — actually option `1`, "I don't know or won't say"):
-
-```bash
-sudo -u asterisk gpg --homedir /home/asterisk/.gnupg --edit-key <KEYID> trust
-# at the prompt, type: 1
-# then: y (if asked to confirm)
-# then: quit
-fwconsole reload
-```
-
-After this, `fwconsole ma list` will show the module's signature column as `Unknown` (not `Sangoma`, not `Unsigned`) — this is the correct, expected state for a self-signed private module.
-
-## `.version` file mysteriously emptied
-
-Once, during our process, `.version` was found emptied (0 bytes) between a successful build and a `git commit`, alongside a stray empty file named `4.3...` appearing in the working directory. We were not able to pin down the exact cause (no script we found writes to `.version` directly — `tools/autorevision` only writes to a separate `.revision` file). We just restored the content and moved on; **if this happens to you too, check `cat .version` before every version-related commit.**
+For a bug report, gather the driver version, Asterisk and FreePBX versions, the phone model and load, the device's `sccp show device` output, and the lines from `full` around the event.
