@@ -25,6 +25,9 @@ Usually a `sccp.conf` the driver cannot parse: look for `Unknown param` or `miss
 
 ## Module
 
+**Install says "chan-sccp 4.x.y answered over AMI but this module does not accept it".**
+The driver is older than 4.3.3, or newer than the module knows how to map (17.1.0 accepts 4.3.3 and every later 4.x and 5.x). Install the driver that ships with the module tarball and run the install again.
+
 **Install says "chan-sccp driver is not installed" although the driver is loaded.**
 The module asks the driver over AMI (`SCCPConfigMetaData`). Check that `manager show command SCCPConfigMetaData` prints documentation (if not, see the chan_skinny item above), that Asterisk is running, and that FreePBX's manager credentials work (`fwconsole setting AMPMGRUSER`). The message also appears when the driver was installed but Asterisk was not restarted.
 
