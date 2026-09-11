@@ -1,6 +1,6 @@
 # GUI guide
 
-After the module is installed, FreePBX shows an **SCCP Connectivity** menu with three pages. Every change is written to `sccp.conf` and to the phone configuration files when you press Submit; a red *Apply Config* then reloads the driver. Phones pick up most changes on the next reload; a few (buttons, softkey set, language) reset the phone, and the driver does that by itself when needed.
+After the module is installed, FreePBX shows an **SCCP Connectivity** menu with three pages. Words like softkey set, hint, BLF or feature button are explained in the [Glossary](Glossary). Every change is written to `sccp.conf` and to the phone configuration files when you press Submit; a red *Apply Config* then reloads the driver. Phones pick up most changes on the next reload; a few (buttons, softkey set, language) reset the phone, and the driver does that by itself when needed.
 
 ## Server Config
 
@@ -9,11 +9,11 @@ Global settings, in tabs. In *simple* view (the default) the NTP, Codec and Adva
 | Tab | What lives there |
 |---|---|
 | **Site Default Settings** | Server name shown on the phones, bind address and port (2000), keepalive, NAT, debug level. *SCCP Networks*: deny and allow lists and the local networks, plus the address phones connect to. Language and country. Digit timeouts, ring times, tones, call answer order, message lamp. Global softkey switches. Hotline. Line defaults: contexts, pickup group, directed pickup, transfer on hangup, dial plan, music on hold. Paths: the TFTP root and, if you keep them elsewhere, the provisioning files; *Get data files from Provision* enables downloads from GitHub. |
-| **SCCP Device** | Defaults every phone inherits: direct and early RTP, simulated enbloc dialing, vendor settings (settings access, web access, PC port, span to PC port, CDP and LLDP, display and backlight timers), SRST. A device can override each of these on its own page. |
-| **SCCP Device URL** | The phone services, directory, messages, information and idle URLs, secure and plain. |
+| **SCCP Device** | Defaults every phone inherits: direct RTP (audio phone to phone, not through Asterisk), early RTP (ringing and progress tones sent as audio), simulated enbloc dialing (for phones that send digit by digit), the phone's own vendor settings (settings menu access, web access, the PC port on the back of the phone, mirroring calls to that port, CDP and LLDP network discovery, display and backlight timers), and SRST (a backup server list the phone falls back to). A device can override each of these on its own page. |
+| **SCCP Device URL** | The web addresses the phone opens from its buttons: Services, Directories, Messages, Information, and the page shown when idle. Plain and secure (https) variants. Leave empty unless you run a phone-services web application. |
 | **SCCP Time** | NTP server for the phones, day and date format, time zone. |
 | **SCCP Codec** | Allowed and preferred codecs. Keep G.711 first unless every phone in the fleet supports the same wideband codec. |
-| **Advanced SCCP Settings** | QoS (ToS/CoS for signalling, audio and video), and rarely used driver options. |
+| **Advanced SCCP Settings** | QoS: the ToS and CoS priority marks the phones put on signalling, audio and video packets so switches can prioritise voice; and rarely used driver options. |
 | **SCCP info** | What the driver reports over AMI: version, build options, registered devices. If this tab shows nothing, the module cannot reach the driver; see [Troubleshooting](Troubleshooting). |
 
 ## System Parameters

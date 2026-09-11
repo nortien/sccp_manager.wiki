@@ -5,7 +5,7 @@ A Cisco phone does not register until it has fetched its firmware and its config
 ## How a phone boots
 
 1. DHCP gives the phone an address and, through **option 150** (or 66), the TFTP server address. Without it the phone tries the DNS name `CiscoCM1`, then whatever was set by hand under Settings → Network.
-2. The phone asks TFTP for `CTLSEP<MAC>.tlv` (ignored here), then `SEP<MAC>.cnf.xml`, and if that is missing `XMLDefault.cnf.xml`.
+2. The phone asks TFTP for `CTLSEP<MAC>.tlv` (a Cisco certificate list; there is none here and the phone carries on without it), then `SEP<MAC>.cnf.xml`, and if that is missing `XMLDefault.cnf.xml`.
 3. The file names the server to register with and the firmware load the phone must run. If the load differs from what is installed, the phone downloads the new firmware from the same TFTP root, installs it, reboots, and starts again.
 4. The phone connects to the server on TCP 2000 and registers. From then on DHCP and TFTP are not used until the phone resets.
 
@@ -66,7 +66,7 @@ The file format is documented element by element in [Cisco phone configuration f
 
 Firmware and locale files can sit flat in `/tftpboot` or in subfolders per firmware and locale. The module detects whether your TFTP server supports path remapping (*TFTP SERVER remapping support* on Site Default Settings) and chooses the layout accordingly; the provisioner download follows the same choice. Mixing both layouts is the usual cause of "file not found" that never clears after a download.
 
-Locales live in `/tftpboot/<locale>/` (for example `Russian_Russian_Federation/`) and country tones in `/tftpboot/<country>/`. *Create tftp empty language dir* makes the folders when you want to fill them by hand.
+Locales, the files that translate the phone's menus and softkey labels, live in `/tftpboot/<locale>/` (for example `Russian_Russian_Federation/`); country tones, the ring and dial tone patterns of a country, live in `/tftpboot/<country>/`. *Create tftp empty language dir* makes the folders when you want to fill them by hand.
 
 ## Converting a SIP phone
 

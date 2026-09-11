@@ -1,6 +1,6 @@
 # Security notes
 
-SCCP was designed for a trusted, isolated voice network and has no authentication of its own: a phone is whatever it says it is, and configuration files travel over TFTP in clear text. The driver and the module were reviewed in 2026 with that in mind. This page says what the review assumed, what you should configure, and what the software cannot protect you from.
+SCCP was designed for a trusted, isolated voice network (in practice a separate VLAN, a virtual network segment for the phones) and has no authentication of its own: a phone is whatever it says it is, and configuration files travel over TFTP in clear text. The driver and the module were reviewed in 2026 with that in mind. This page says what the review assumed, what you should configure, and what the software cannot protect you from.
 
 ## Who can attack what
 
@@ -15,7 +15,7 @@ The reviews assumed the voice network is not reachable from the internet, IPv4 o
 ## Settings that matter
 
 - **Hotline off.** Site Default Settings → *SCCP Hot Line config* → Hotline. With it on, any phone that reaches port 2000 registers on the hotline line without being configured. The module default is off; the driver's own default, on a hand-written `sccp.conf`, is on. Use it only while bringing up the first phones.
-- **Allow and deny networks.** Site Default Settings → *SCCP Networks*. Deny everything, then allow the phone subnets. The same lists exist per device.
+- **Allow and deny networks.** Site Default Settings → *SCCP Networks*. These are access lists checked at registration: put `0.0.0.0/0.0.0.0` under Deny (refuse everyone), then list the phone subnets under Allow (except these). The same lists exist per device.
 - **Firewall.** Allow TCP 2000 and UDP 69 (TFTP) from the phone VLAN only. FreePBX's firewall module treats them as custom services; add them to the internal zone. Never publish them to the internet.
 - **Phone vendor settings.** Site Default Settings and SCCP Device carry the phone's own switches: Web Access, Settings Access, PC Port, Span to PC Port, SSH. They are off by default. Web access on a phone exposes its configuration and call logs to anyone on the VLAN.
 - **SSH user and password fields.** Leave them empty. Cisco phones only accept these values in clear text inside `SEP<MAC>.cnf.xml`, which any host on the VLAN can fetch over TFTP. The module no longer fills in `cisco`/`cisco` for you, and an empty field writes nothing.
