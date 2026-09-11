@@ -48,8 +48,9 @@ What it does, in order:
 1. Reads the Asterisk version and the distribution.
 2. Installs `drivers/chan_sccp-ast<major>-<distro>.so` from the module directory into the Asterisk module directory. If there is none for your combination, it downloads one from the [latest chan-sccp release](https://github.com/nortien/chan-sccp/releases/latest); if that fails too, it installs the build dependencies and compiles the driver from source.
 3. Appends `noload = chan_skinny.so` to `/etc/asterisk/modules.conf`. Asterisk's own Skinny driver holds the same TCP port, and chan-sccp refuses to initialise while it is loaded.
-4. Runs `fwconsole restart`. A full restart is required; a module reload would crash Asterisk on a replaced `.so`.
-5. Checks that `sccp show version` answers.
+4. Writes a two-line placeholder `/etc/asterisk/sccp.conf` if there is none yet: the driver does not load without the file, and the module has not written it at this point. The module replaces it in full at step 3.
+5. Runs `fwconsole restart`. A full restart is required; a module reload would crash Asterisk on a replaced `.so`.
+6. Checks that `sccp show version` answers.
 
 A successful run ends with the version line of the driver. Keep the output if anything goes wrong later.
 
